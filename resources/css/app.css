@@ -1,0 +1,178 @@
+/* Import Bootstrap */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Custom Font & Styles */
+:root {
+    --font-primary: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: #f8f9fa; /* Abu-abu sangat muda agar card lebih pop-up */
+    color: #343a40;
+}
+
+/* Navbar Custom */
+.navbar {
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Card Styling */
+.course-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid rgba(0,0,0,0.08);
+    background: #fff;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    border-color: transparent;
+}
+
+/* Search Input Styling */
+.search-container {
+    position: relative;
+}
+.search-input {
+    border-radius: 50px;
+    padding-left: 45px; /* Ruang untuk icon */
+    border: 1px solid #dee2e6;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    transition: all 0.3s;
+    font-size: medium;
+}
+.search-input:focus {
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.15);
+    border-color: #0d6efd;
+}
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+}
+
+/* --- CUSTOM PAGINATION STYLING --- */
+
+/* Container Paginasi */
+nav[role="navigation"] {
+    text-align: center;
+    padding-top: 20px;
+}
+
+/* Bagian Teks "Showing 1 to 10 of..." */
+/* Kita kecilkan dan warnanya kita buat abu-abu halus */
+nav[role="navigation"] .d-none.d-sm-block div.small.text-muted {
+    font-size: 0.85rem;
+    color: #adb5bd !important;
+    margin-bottom: 15px; /* Beri jarak dengan tombol */
+    font-weight: 500;
+}
+
+/* Reset border default Bootstrap */
+.pagination {
+    --bs-pagination-border-width: 0;
+    gap: 6px; /* Jarak antar tombol */
+    justify-content: center; /* Tengahkan tombol */
+    margin-top: 10px;
+}
+
+/* Styling Tombol Angka (1, 2, 3...) */
+.page-link {
+    border-radius: 12px !important; /* Membulat (Rounded) */
+    color: #6c757d; /* Warna teks abu */
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid #f1f3f5; /* Border sangat tipis */
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Efek Hover (Saat mouse di atas tombol) */
+.page-link:hover {
+    background-color: #fff;
+    color: #0d6efd;
+    transform: translateY(-2px); /* Tombol naik sedikit */
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15);
+    border-color: #fff;
+}
+
+/* Tombol Aktif (Halaman yang sedang dibuka) */
+.page-item.active .page-link {
+    background-color: #0d6efd; /* Biru Utama */
+    color: white;
+    box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+    border-color: #0d6efd;
+    transform: scale(1.05); /* Sedikit lebih besar */
+}
+
+/* Tombol Disabled (Prev/Next mentok) */
+.page-item.disabled .page-link {
+    background-color: transparent;
+    border-color: transparent;
+    color: #ced4da;
+    box-shadow: none;
+}
+/* 1. Gradient Text (Untuk Judul Hero) */
+.text-gradient {
+    background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 2. Card dengan Garis Atas Warna-warni */
+.course-card {
+    /* Kita timpa style lama dengan tambahan border-top */
+    border: 1px solid rgba(0,0,0,0.05);
+    border-top: 4px solid transparent; /* Placeholder */
+    background: #fff;
+    background-clip: padding-box; /* Agar border tidak tertutup background */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Membuat variasi warna border atas secara otomatis (nanti dipanggil di HTML) */
+.border-gradient-blue { border-top-color: #0d6efd; }
+.border-gradient-purple { border-top-color: #6f42c1; }
+.border-gradient-cyan { border-top-color: #0dcaf0; }
+
+/* 3. Soft Badges (Warna Pastel) */
+.badge-soft-primary {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: #0d6efd;
+}
+.badge-soft-warning {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #997404;
+}
+.badge-soft-danger {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+}
+.badge-soft-dark {
+    background-color: rgba(33, 37, 41, 0.08);
+    color: #212529;
+}
+
+/* 4. Button Gradient Hover */
+.btn-gradient-blue {
+    border: 1px solid #0d6efd;
+    color: #0d6efd;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+.btn-gradient-blue:hover {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+    transform: translateY(-2px);
+}
